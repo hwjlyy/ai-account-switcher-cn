@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#1c2733}
+header,main,footer{max-width:920px;margin:0 auto;padding:16px}
+header{padding-bottom:0}
+h1{margin:8px 0 4px;font-size:26px}
+header p{margin:0 0 12px;color:#5b6b7a}
+.warn{background:#fff7e6;border:1px solid #f2d492;color:#7a5a12;border-radius:11px;padding:10px 14px;font-size:13px;line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.stat{background:#fff;border:1px solid #e2e8ee;border-radius:11px;padding:10px 16px;min-width:104px}
+.stat span{display:block;font-size:13px;color:#5b6b7a}
+.stat strong{font-size:22px;color:#0b4f9e}
+main{display:grid;gap:14px}
+.card{background:#fff;border:1px solid #e2e8ee;border-radius:14px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.row:last-child{margin-bottom:0}
+input,select{padding:9px 11px;border:1px solid #cbd6df;border-radius:9px;font-size:15px;background:#fff;color:#1c2733;min-width:0}
+#search{flex:1;min-width:160px}
+button{border:1px solid #cbd6df;background:#fff;border-radius:9px;padding:9px 14px;font-size:14px;cursor:pointer;color:#24313e}
+button:hover{background:#f0f6fd}
+button.primary{background:#0f6fde;border-color:#0f6fde;color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+label{display:grid;gap:6px;font-size:14px;color:#41505e}
+.platformGroup{margin-bottom:6px}
+.platformGroup h2{font-size:17px;margin:10px 0 10px}
+.platformGroup h2 small{color:#7a8a97;font-weight:400;font-size:13px}
+.accounts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.account{background:#fff;border:1px solid #e2e8ee;border-radius:13px;padding:14px}
+.account.current{border-color:#0f6fde;box-shadow:0 0 0 2px #cfe6fc}
+.account .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.account .label{font-weight:700;font-size:16px;word-break:break-all}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;background:#eef2f5;color:#41505e}
+.badge.available{background:#e3f6e8;color:#157347}
+.badge.cooling{background:#fff1d6;color:#96690a}
+.badge.disabled{background:#f1f3f5;color:#868e96}
+.badge.currentBadge{background:#0f6fde;color:#fff}
+.account .meta{color:#5b6b7a;font-size:13px;margin:8px 0;line-height:1.7;word-break:break-all}
+.account .actions{display:flex;flex-wrap:wrap;gap:6px}
+.account .actions button{padding:7px 10px;font-size:13px}
+.empty{text-align:center;color:#7a8a97;padding:30px 0}
+footer{color:#7a8a97;font-size:13px;padding-top:0}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1c2733;color:#fff;
+  padding:10px 18px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw;text-align:center}
+@media (max-width:480px){
+  h1{font-size:22px}
+  .accounts{grid-template-columns:1fr}
+  .stat{min-width:calc(50% - 5px);flex:1}
+}

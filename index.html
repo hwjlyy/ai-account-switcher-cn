@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI账号切换助手｜反重力Antigravity·Cursor·Windsurf多账号管理</title>
+<meta name="description" content="AI账号切换助手：Antigravity反重力、Cursor、Windsurf、Trae、Kiro等多账号档案管理，额度冷却倒计时，一键打开官方登录页。不存密码、不碰登录态，数据只存本地。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔄 AI 账号切换助手</h1>
+  <p>反重力 Antigravity · Cursor · Windsurf · Trae · Kiro 等多账号档案与额度冷却管理</p>
+  <div class="warn">⚠️ 本工具只做账号档案备注和切换指引：不存密码、不提取 token、不修改任何软件的登录态，切换仍需你在官方页面手动登录。请遵守各平台规则，多账号轮换使用可能违反平台条款，风险自担。</div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <section class="card">
+    <div class="row">
+      <input id="search" type="search" placeholder="搜索备注 / 套餐 / 平台…">
+      <select id="platformFilter"><option value="全部">全部平台</option></select>
+      <select id="statusFilter">
+        <option value="全部">全部状态</option>
+        <option value="available">可用</option>
+        <option value="cooling">冷却中</option>
+        <option value="disabled">停用</option>
+      </select>
+    </div>
+    <div class="row">
+      <button type="button" id="addBtn" class="primary">＋ 新增账号档案</button>
+      <button type="button" id="exportBtn">导出JSON</button>
+      <button type="button" id="importBtn">导入JSON</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <form id="accountForm" hidden>
+      <div class="grid">
+        <label>平台<select id="fPlatform"></select></label>
+        <label>账号备注（必填）<input id="fLabel" placeholder="如：主力号 / user@example.com" required></label>
+        <label>套餐<input id="fPlan" placeholder="如：Pro / Free / Ultra"></label>
+        <label>状态
+          <select id="fStatus">
+            <option value="available">可用</option>
+            <option value="cooling">冷却中</option>
+            <option value="disabled">停用</option>
+          </select>
+        </label>
+        <label>额度重置时间<input id="fResetAt" type="datetime-local"></label>
+        <label>备注<input id="fNote" placeholder="随便记点什么（别写密码）"></label>
+      </div>
+      <div class="row">
+        <button type="submit" class="primary">保存</button>
+        <button type="button" id="cancelBtn">取消</button>
+      </div>
+    </form>
+  </section>
+  <section id="list"></section>
+  <p class="empty" id="empty" hidden>还没有符合条件的账号档案，点「新增账号档案」加一个。</p>
+</main>
+<footer>数据只保存在本机浏览器 localStorage，导出 JSON 也不含密码字段。换电脑前记得先导出备份。</footer>
+<div id="toast" hidden></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
